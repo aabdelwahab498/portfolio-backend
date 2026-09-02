@@ -1,0 +1,27 @@
+services:
+  portfolio-api:
+    image: portfolio-api:phase9-phase10-289b945
+    ports:
+      - "127.0.0.1:5000:5000"
+    env_file:
+      - /opt/portfolio-backend/.env.production
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000
+    volumes:
+      - docker_portfolio_uploads:/app/wwwroot/uploads
+    restart: always
+    networks:
+      backend_net:
+        aliases:
+          - portfolio-api
+
+volumes:
+  docker_portfolio_uploads:
+    external: true
+    name: docker_portfolio_uploads
+
+networks:
+  backend_net:
+    external: true
+    name: docker_backend_net
